@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171119">
-  <meta name="description" content="網上小遊戲">
-  <title>小遊戲</title>
+  <meta name="description" content="個人項目索引">
+  <title>項目</title>
   <style>
     :root {
       color-scheme: dark;
@@ -14,77 +14,84 @@
       color: #fff1e2;
       --muted: #d5c1bf;
       --line: #6b505b;
+      --card: #231b25;
       --warm: #ffcd91;
+      --lavender: #e2caff;
     }
     *, *::before, *::after { box-sizing: border-box; }
     body {
-      margin: 0; min-width: 0; min-height: 100vh; line-height: 1.6;
+      margin: 0; min-height: 100vh; line-height: 1.55;
       background: radial-gradient(ellipse at 6% 0, #56363673, transparent 56%);
     }
-    main { width: min(100% - 36px, 850px); margin-inline: auto; padding: clamp(24px, 5vw, 54px) 0 48px; }
+    main { width: min(100% - 32px, 740px); margin-inline: auto; padding: clamp(25px, 6vw, 62px) 0 48px; }
     h1, h2, p { margin: 0; }
-    h1, h2 { line-height: 1.12; }
-    h1 { font-size: 1.15rem; margin-bottom: 13px; }
-    .game {
-      display: grid; grid-template-columns: 1fr 1.2fr; overflow: hidden;
-      border: 1px solid var(--line); border-radius: 23px; background: #211923;
+    h1 { font-size: 1.2rem; margin-bottom: 14px; }
+    h2 { font-size: clamp(1.18rem, 4vw, 1.65rem); line-height: 1.22; }
+    .projects { list-style: none; display: grid; gap: 12px; margin: 0; padding: 0; }
+    .project {
+      --accent: var(--warm);
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+      gap: clamp(10px, 3vw, 22px); min-height: 106px; padding: clamp(12px, 3vw, 23px);
+      border: 1px solid var(--line); border-radius: 16px; background: var(--card);
+      color: inherit; text-decoration: none;
     }
-    .game-copy { min-width: 0; padding: clamp(22px, 5vw, 43px); align-self: center; }
-    h2 { font-size: clamp(1.8rem, 5vw, 2.75rem); }
-    .game-copy p { color: var(--muted); max-width: 31ch; margin-top: 12px; }
-    .play {
-      display: inline-flex; align-items: center; justify-content: center; gap: 16px;
-      min-height: 52px; margin-top: 22px; padding: 9px 18px; border-radius: 11px;
-      color: #2c1719; background: var(--warm); text-decoration: none; font-weight: 800;
-    }
-    .play:hover { background: #ffe1bb; }
-    .play:focus-visible { outline: 3px solid #e6ceff; outline-offset: 5px; }
+    .project:hover { border-color: var(--accent); background: #312332; }
+    .project:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .project.graph { --accent: var(--lavender); }
+    .project p { color: var(--muted); margin-top: 4px; font-size: .93rem; }
+    .destination { color: var(--accent); margin-top: 6px; font-size: .86rem; font-weight: 750; }
+    .arrow { color: var(--accent); font-size: 1.28rem; line-height: 1; }
     .preview {
-      position: relative; overflow: hidden; min-height: 245px; isolation: isolate;
-      background: radial-gradient(ellipse at 40% 84%, #7d4548, transparent 64%), #2d202e;
+      position: relative; width: clamp(46px, 13vw, 72px); aspect-ratio: 1;
+      overflow: hidden; border: 1px solid var(--line); border-radius: 12px;
+      background-color: #3c2931; color: var(--accent);
     }
-    .preview::before {
-      position: absolute; content: ""; inset: 0; opacity: .36;
-      background: radial-gradient(#d79f83 1px, transparent 1px) 0 0 / 20px 20px;
-      mask-image: linear-gradient(125deg, transparent 10%, #000 76%);
+    .game .preview {
+      background: linear-gradient(90deg, transparent 32%, #ffcd9140 33% 34%, transparent 35% 65%, #ffcd9140 66% 67%, transparent 68%), #3c2931;
     }
-    .rail {
-      position: absolute; width: 24%; left: 24%; top: -18%; bottom: -16%;
-      border-inline: 1px solid #cea0855c; background: #fff0d509;
-      transform: rotate(-13deg); color: #ffd096;
+    .game .preview::before, .game .preview::after {
+      content: ""; position: absolute; top: 50%; left: 25%; width: 17%; aspect-ratio: 1;
+      border-radius: 50%; background: currentColor; box-shadow: 0 0 12px #ffcd9175;
     }
-    .rail + .rail { left: 58%; color: #ffc0b4; }
-    .rail::after {
-      content: ""; position: absolute; left: 50%; top: 54%; transform: translate(-50%, -50%);
-      width: clamp(24px, 6vw, 42px); aspect-ratio: 1; border: 2px solid currentColor; border-radius: 50%;
-      background: radial-gradient(circle at 35% 32%, #fff3de, currentColor 58%, #b0664f);
-      box-shadow: 0 0 26px #ffba787a;
-    }
-    .rail + .rail::after { top: 38%; height: clamp(45px, 12vw, 79px); aspect-ratio: auto; border-radius: 10px; }
-    .spread {
-      position: absolute; top: 69%; left: 28%; width: 53%; height: 28px; transform: rotate(-13deg);
-      border: 2px solid #e5ccff; border-radius: 8px; background: #77629d;
-      box-shadow: 0 0 21px #b996f670;
-    }
-    @media (max-width: 585px) {
-      .game { grid-template-columns: 1fr; }
-      .preview { min-height: 160px; }
+    .game .preview::after { top: 24%; left: 58%; height: 39%; border-radius: 5px; }
+    .graph .preview {
+      background:
+        radial-gradient(circle, #e2caff 0 4px, transparent 4.5px) 29% 31% / 10px 10px no-repeat,
+        radial-gradient(circle, #e2caff 0 3px, transparent 3.5px) 73% 40% / 9px 9px no-repeat,
+        radial-gradient(circle, #e2caff 0 3px, transparent 3.5px) 48% 73% / 9px 9px no-repeat,
+        linear-gradient(75deg, transparent 46%, #c5a9e6 47% 53%, transparent 54%) 39% 52% / 29% 46% no-repeat,
+        linear-gradient(14deg, transparent 46%, #c5a9e6 47% 53%, transparent 54%) 50% 36% / 53% 20% no-repeat,
+        #342740;
     }
   </style>
 </head>
 <body>
   <main>
-    <section aria-labelledby="games">
-      <h1 id="games">小遊戲</h1>
-      <article class="game" aria-labelledby="toe-rhythm">
-        <div class="preview" aria-hidden="true"><i class="rail"></i><i class="rail"></i><i class="spread"></i></div>
-        <div class="game-copy">
-          <h2 id="toe-rhythm">腳趾節奏</h2>
-          <p>睇住畫面嘅提示，用腳趾跟住拍子做。可以輕鬆跟住做，亦可以挑戰計分。</p>
-          <a class="play" href="https://sakanaousama.github.io/toe-rhythm/index.html" aria-label="開始玩腳趾節奏">開始遊戲 <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-    </section>
+    <h1>項目</h1>
+    <ul class="projects">
+      <li>
+        <a class="project game" href="https://sakanaousama.github.io/toe-rhythm/index.html" aria-labelledby="toe-rhythm" aria-describedby="toe-summary">
+          <span class="preview" aria-hidden="true"></span>
+          <div>
+            <h2 id="toe-rhythm">腳趾節奏</h2>
+            <p id="toe-summary">跟住畫面嘅拍子郁腳趾。</p>
+            <div class="destination">玩遊戲</div>
+          </div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+      <li>
+        <a class="project graph" href="https://github.com/Sakanaousama/knowledge-graph-engine" aria-labelledby="graph-engine" aria-describedby="graph-summary">
+          <span class="preview" aria-hidden="true"></span>
+          <div>
+            <h2 id="graph-engine" lang="en">Knowledge Graph Engine</h2>
+            <p id="graph-summary">用本機資料建立同探索知識圖譜。</p>
+            <div class="destination" lang="en">GitHub</div>
+          </div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    </ul>
   </main>
 </body>
 </html>
