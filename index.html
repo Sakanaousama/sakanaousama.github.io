@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171119">
-  <meta name="description" content="Buddio 小遊戲同互動作品">
-  <title>Buddio</title>
+  <meta name="description" content="網上小遊戲">
+  <title>小遊戲</title>
   <style>
     :root {
       color-scheme: dark;
@@ -21,20 +21,16 @@
       margin: 0; min-width: 0; min-height: 100vh; line-height: 1.6;
       background: radial-gradient(ellipse at 6% 0, #56363673, transparent 56%);
     }
-    main { width: min(100% - 36px, 850px); margin-inline: auto; padding: clamp(36px, 8vw, 88px) 0 48px; }
-    h1, h2, h3, p { margin: 0; }
-    h1, h2, h3 { line-height: 1.12; }
-    header { border-bottom: 1px solid var(--line); padding-bottom: clamp(24px, 5vw, 40px); }
-    h1 { font-size: clamp(3.65rem, 13vw, 7rem); letter-spacing: -.075em; }
-    header p { margin-top: 12px; color: var(--muted); font-size: clamp(1.07rem, 3vw, 1.28rem); }
-    section { margin-top: clamp(24px, 5vw, 40px); }
-    h2 { font-size: 1.15rem; margin-bottom: 13px; }
+    main { width: min(100% - 36px, 850px); margin-inline: auto; padding: clamp(24px, 5vw, 54px) 0 48px; }
+    h1, h2, p { margin: 0; }
+    h1, h2 { line-height: 1.12; }
+    h1 { font-size: 1.15rem; margin-bottom: 13px; }
     .game {
       display: grid; grid-template-columns: 1fr 1.2fr; overflow: hidden;
       border: 1px solid var(--line); border-radius: 23px; background: #211923;
     }
     .game-copy { min-width: 0; padding: clamp(22px, 5vw, 43px); align-self: center; }
-    h3 { font-size: clamp(1.8rem, 5vw, 2.75rem); }
+    h2 { font-size: clamp(1.8rem, 5vw, 2.75rem); }
     .game-copy p { color: var(--muted); max-width: 31ch; margin-top: 12px; }
     .play {
       display: inline-flex; align-items: center; justify-content: center; gap: 16px;
@@ -78,16 +74,12 @@
 </head>
 <body>
   <main>
-    <header>
-      <h1>Buddio</h1>
-      <p>小遊戲同互動作品</p>
-    </header>
     <section aria-labelledby="games">
-      <h2 id="games">小遊戲</h2>
+      <h1 id="games">小遊戲</h1>
       <article class="game" aria-labelledby="toe-rhythm">
         <div class="preview" aria-hidden="true"><i class="rail"></i><i class="rail"></i><i class="spread"></i></div>
         <div class="game-copy">
-          <h3 id="toe-rhythm">腳趾節奏</h3>
+          <h2 id="toe-rhythm">腳趾節奏</h2>
           <p>睇住畫面嘅提示，用腳趾跟住拍子做。可以輕鬆跟住做，亦可以挑戰計分。</p>
           <a class="play" href="https://sakanaousama.github.io/toe-rhythm/index.html" aria-label="開始玩腳趾節奏">開始遊戲 <span aria-hidden="true">↗</span></a>
         </div>
