@@ -38,6 +38,14 @@
     .project:hover { border-color: var(--accent); background: #312332; }
     .project:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
     .project.graph { --accent: var(--lavender); }
+    .project.pilot { --accent: #91e6ce; }
+    .pilot .preview {
+      background:
+        radial-gradient(circle at 38% 51%, #47cfaba8 0 32%, transparent 34%),
+        radial-gradient(circle at 65% 35%, #859df6e0 0 24%, transparent 26%),
+        radial-gradient(circle at 65% 68%, #ec895ed9 0 22%, transparent 24%),
+        #173333;
+    }
     .project p { color: var(--muted); margin-top: 4px; font-size: .93rem; }
     .destination { color: var(--accent); margin-top: 6px; font-size: .86rem; font-weight: 750; }
     .arrow { color: var(--accent); font-size: 1.28rem; line-height: 1; }
@@ -69,6 +77,17 @@
   <main>
     <h1>項目</h1>
     <ul class="projects">
+      <li>
+        <a class="project pilot" href="/pilot-6/" aria-labelledby="pilot-title" aria-describedby="pilot-summary">
+          <span class="preview" aria-hidden="true"></span>
+          <div>
+            <h2 id="pilot-title">日本旅行知識圖譜</h2>
+            <p id="pilot-summary">由地區或興趣出發，探索美食、文化同景點之間嘅關係。</p>
+            <div class="destination">開啟互動圖譜 · Pilot v0.6</div>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
       <li>
         <a class="project game" href="https://sakanaousama.github.io/toe-rhythm/index.html" aria-labelledby="toe-rhythm" aria-describedby="toe-summary">
           <span class="preview" aria-hidden="true"></span>
